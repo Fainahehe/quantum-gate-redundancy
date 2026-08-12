@@ -1,6 +1,6 @@
 # Quantum Circuit Analyzer
 
-A small research-to-product project for analyzing one-qubit data-reuploading circuits.
+A research-to-product project for analyzing one-qubit data-reuploading circuits.
 
 ## What it does
 
