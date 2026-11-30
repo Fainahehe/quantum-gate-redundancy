@@ -1,7 +1,5 @@
 # Quantum Circuit Analyzer
 
-A research-to-product project for analyzing one-qubit data-reuploading circuits.
-
 ## What it does
 
 The app lets a user build a short circuit from:
