@@ -8,6 +8,9 @@ import sympy as sp
 x, theta = sp.symbols("x theta", real=True)
 I = sp.I
 
+# Longest circuit the app will analyze (symbolic simplification gets very slow beyond this).
+MAX_GATES = 6
+
 KET0 = sp.Matrix([1, 0])
 Z = sp.Matrix([[1, 0], [0, -1]])
 
@@ -80,6 +83,11 @@ def parse_circuit(text: str) -> list[Gate]:
     pieces = [part.strip() for part in cleaned.split("->") if part.strip()]
     if not pieces:
         raise ValueError("Enter at least one gate.")
+    if len(pieces) > MAX_GATES:
+        raise ValueError(
+            f"Please use at most {MAX_GATES} gates; longer circuits make the "
+            "symbolic analysis very slow."
+        )
     return [parse_gate(piece) for piece in pieces]
 
 
@@ -139,7 +147,11 @@ def analyze(text: str) -> AnalysisResult:
     simplified, notes = simplify_same_axis(gates)
 
     expectation = expectation_z(gates)
-    coeffs = fourier_coefficients(expectation)
+    # Each gate that encodes x can add at most one unit of frequency, so the
+    # spectrum never goes beyond the number of x-gates. This is much cheaper
+    # than always checking frequencies -6..6.
+    n_x_gates = sum(1 for g in gates if g.angle == x)
+    coeffs = fourier_coefficients(expectation, max_frequency=n_x_gates)
     frequencies = sorted(coeffs.keys())
 
     if len(simplified) < len(gates):

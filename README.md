@@ -2,12 +2,10 @@
 
 ## What it does
 
-The app lets a user build a short circuit from:
+The app lets a user build a short circuit (up to 6 gates, joined with `->`) from:
 
-- `RY(x)` — data encoding
-- `RX(theta)` — trainable rotation
-- `RY(theta)` — trainable rotation
-- `RZ(theta)` — trainable rotation
+- `RX(x)`, `RY(x)`, `RZ(x)` — data encoding
+- `RX(theta)`, `RY(theta)`, `RZ(theta)` — trainable rotations
 
 It then:
 

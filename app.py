@@ -11,6 +11,14 @@ st.set_page_config(
     layout="wide",
 )
 
+
+@st.cache_resource(show_spinner="Analyzing circuit...")
+def cached_analyze(text: str):
+    # Streamlit reruns this whole script on every widget change (including the
+    # theta slider), so cache the slow symbolic analysis by circuit text.
+    return analyze(text)
+
+
 st.title("⚛️ Quantum Circuit Analyzer")
 st.caption(
     "Explore Fourier expressivity and simple gate redundancy "
@@ -45,7 +53,7 @@ circuit_text = st.text_input(
 )
 
 try:
-    result = analyze(circuit_text)
+    result = cached_analyze(circuit_text)
 
     left, right = st.columns(2)
 
@@ -84,6 +92,7 @@ try:
     ax.set_title(f"Circuit output at theta = {theta_value:.2f}")
     ax.grid(True, alpha=0.25)
     st.pyplot(fig)
+    plt.close(fig)
 
     st.subheader("5. Interpretation")
     if any(abs(k) >= 2 for k in result.frequencies):
